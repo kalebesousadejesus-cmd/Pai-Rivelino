@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homenagem - Rivelino Dos Santos de Jesus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0f1d',
+                            gold: '#d4af37',
+                            goldlight: '#f9df9f',
+                            light: '#f8fafc',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0a0f1d; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 5px; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 75%;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: -55px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 110px);
+            border: 0;
+            pointer-events: none;
+            transition: transform 0.7s ease;
+        }
+        
+        .gallery-card:hover iframe {
+            transform: scale(1.05);
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            color: #d4af37;
+            animation: floatUp 4s ease-in forwards;
+            z-index: 9999;
+            pointer-events: none;
+            filter: drop-shadow(0 0 5px rgba(212,175,55,0.5));
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-100vh) scale(1.5) rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-brand-dark">
+
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl bg-white/10 backdrop-blur-md border border-white/10 rounded-full shadow-2xl transition-all duration-300 px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-gold to-yellow-200 flex items-center justify-center text-brand-dark shadow-lg shadow-brand-gold/30">
+                <i class="fa-solid fa-crown text-lg"></i>
+            </div>
+            <span class="text-lg font-serif font-bold text-white tracking-widest hidden sm:block">RIVELINO</span>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-6 font-medium text-xs uppercase tracking-widest text-slate-300">
+            <a href="#inicio" class="hover:text-brand-gold transition-colors">Início</a>
+            <a href="#poema" class="hover:text-brand-gold transition-colors">Poema</a>
+            <a href="#palavra" class="hover:text-brand-gold transition-colors">A Palavra</a>
+            <a href="#memorias" class="hover:text-brand-gold transition-colors">Memórias</a>
+        </nav>
+
+        <a href="#memorias" class="px-5 py-2 rounded-full bg-brand-gold/20 text-brand-gold border border-brand-gold/50 hover:bg-brand-gold hover:text-brand-dark transition-all text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-images"></i> <span class="hidden sm:inline">Galeria</span>
+        </a>
+    </header>
+
+    <button id="btn-love" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-brand-gold text-brand-dark rounded-full shadow-[0_0_20px_rgba(212,175,55,0.6)] flex items-center justify-center text-2xl hover:scale-110 active:scale-95 transition-all animate-bounce">
+        <i class="fa-solid fa-heart"></i>
+    </button>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-brand-dark/95 flex items-center justify-center p-4 sm:p-8 backdrop-blur-md transition-opacity">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/50 hover:text-brand-gold text-5xl transition-colors z-50">
+            &times;
+        </button>
+        <div class="w-full max-w-6xl aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-brand-gold/20 border border-brand-gold/30 bg-black relative">
+            <div id="loader" class="absolute inset-0 flex items-center justify-center">
+                <i class="fa-solid fa-circle-notch fa-spin text-4xl text-brand-gold"></i>
+            </div>
+            <iframe id="lightbox-iframe" class="w-full h-full border-0 relative z-10" allow="autoplay; fullscreen" onload="document.getElementById('loader').style.display='none'"></iframe>
+        </div>
+    </div>
+
+    <section id="inicio" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-gold/10 rounded-full blur-[100px] animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-[100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full border border-brand-gold/30 bg-brand-gold/5 backdrop-blur-sm animate-float">
+                <span class="text-brand-gold text-xs font-bold uppercase tracking-[0.3em]">Homenagem Especial de Dia dos Pais</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-serif font-bold leading-none mb-6">
+                Meu <span class="text-gradient-gold italic pr-4">Herói.</span>
+            </h1>
+            
+            <h2 class="text-xl md:text-3xl font-light text-slate-300 uppercase tracking-[0.2em] mb-12">
+                Rivelino Dos Santos de Jesus
+            </h2>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8">
+                <a href="#poema" class="group relative px-8 py-4 bg-brand-gold text-brand-dark rounded-full font-bold uppercase tracking-widest text-sm overflow-hidden transition-all hover:scale-105">
+                    <div class="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <span class="relative z-10 flex items-center gap-3">Ler Homenagem <i class="fa-solid fa-arrow-down"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-50">
+            <span class="text-xs uppercase tracking-widest text-brand-gold mb-2">Deslize</span>
+            <div class="w-[1px] h-16 bg-gradient-to-b from-brand-gold to-transparent"></div>
+        </div>
+    </section>
+
+    <section id="poema" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <i class="fa-solid fa-feather text-3xl text-brand-gold mb-4 animate-float"></i>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-4">De Coração para Coração</h2>
+                <div class="w-24 h-[1px] bg-brand-gold/50 mx-auto"></div>
+            </div>
+            
+            <div class="relative reveal delay-100">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold/20 via-yellow-500/20 to-brand-gold/20 rounded-3xl blur-lg opacity-50"></div>
+                
+                <div class="relative bg-brand-dark/80 backdrop-blur-xl p-10 md:p-16 rounded-3xl border border-brand-gold/20 shadow-2xl">
+                    <i class="fa-solid fa-quote-left text-5xl text-brand-gold/10 absolute top-8 left-8"></i>
+                    
+                    <div class="font-serif text-xl md:text-2xl lg:text-3xl text-slate-300 leading-relaxed space-y-8 text-center">
+                        <p class="reveal">
+                            Pai, Neste dia, quero lhe agradecer,<br>
+                            Pois sem o seu amor, não sei viver.<br>
+                            Que este dia seja muito especial,<br>
+                            O senhor é exemplo de amor paternal.
+                        </p>
+                        <p class="reveal">
+                            Obrigado por me corrigir e ensinar,<br>
+                            Pois, com essas lições, aprendi a pensar.
+                        </p>
+                        <p class="reveal">
+                            Um exemplo de marido, de homem e de pai,<br>
+                            Peço a Deus que te abençoe em tudo o que faz.
+                        </p>
+                        <p class="reveal">
+                            Mas, o mais importante que o senhor me deu<br>
+                            Foi o desejo de andar nos caminhos de Deus.
+                        </p>
+                        <p class="reveal">
+                            Embora eu não seja tão bom com ação ou fala,<br>
+                            Saiba que o senhor sempre terá lugar em minha sala —<br>
+                            No quarto mais especial do meu coração,<br>
+                            Guardado com amor e eterna gratidão.
+                        </p>
+                        <p class="reveal font-bold text-gradient-gold text-2xl md:text-4xl pt-6">
+                            Sou grato porque sempre acredita que sou capaz,<br>
+                            E nesta noite tão bela, lhe desejo um<br>Feliz Dia dos Pais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="palavra" class="py-32 relative bg-brand-dark/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <span class="text-brand-gold text-sm font-bold uppercase tracking-[0.2em]">A Base da Nossa Família</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2">A Palavra de Deus</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group bg-white/5 backdrop-blur-sm p-10 rounded-2xl border border-white/10 hover:border-brand-gold/50 transition-all hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] reveal">
+                    <div class="w-12 h-12 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-brand-gold font-bold text-sm tracking-widest mb-4 uppercase">Josué 1:9</h3>
+                    <p class="text-lg font-serif italic leading-relaxed text-slate-300">
+                        "Não fui eu que ordenei a você? Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar."
+                    </p>
+                </div>
+
+                <div class="group bg-gradient-to-b from-brand-gold/10 to-transparent p-10 rounded-2xl border border-brand-gold/30 hover:border-brand-gold transition-all hover:-translate-y-4 hover:shadow-[0_15px_50px_rgba(212,175,55,0.2)] reveal delay-100 relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-gold text-brand-dark px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">A Promessa</div>
+                    <div class="w-12 h-12 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center mb-6 group-hover:scale-110 transition-transform mt-2">
+                        <i class="fa-solid fa-map"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-sm tracking-widest mb-4 uppercase">Jeremias 29:11</h3>
+                    <p class="text-lg font-serif italic leading-relaxed text-slate-200">
+                        "Porque sou eu que conheço os planos que tenho para vocês', diz o Senhor, 'planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro."
+                    </p>
+                </div>
+
+                <div class="group bg-white/5 backdrop-blur-sm p-10 rounded-2xl border border-white/10 hover:border-brand-gold/50 transition-all hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] reveal delay-200">
+                    <div class="w-12 h-12 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-brand-gold font-bold text-sm tracking-widest mb-4 uppercase">Isaías 41:10</h3>
+                    <p class="text-lg font-serif italic leading-relaxed text-slate-300">
+                        "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="memorias" class="py-32 relative bg-fixed bg-center bg-cover" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+        
+        <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-[8px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-5xl md:text-7xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-500 mb-4">Nossa História</h2>
+                <p class="text-brand-gold text-xl font-serif italic">Uma vida de amor em imagens.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-6">
+                
+                <div class="gallery-card md:col-span-3 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md reveal cursor-pointer group" onclick="openLightbox('https://drive.google.com/file/d/1R5DFKAwQy1er3Tp7t4GQXqpUPS8dgYQw/preview')">
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1R5DFKAwQy1er3Tp7t4GQXqpUPS8dgYQw/preview"></iframe>
+                    </div>
+                    <div class="absolute inset-0 bg-brand-gold/0 group-hover:bg-brand-gold/20 flex items-center justify-center transition-all duration-300 rounded-xl">
+                        <i class="fa-solid fa-play text-5xl text-white opacity-0 group-hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] scale-50 group-hover:scale-100 transition-all"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-card md:col-span-3 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md reveal delay-100 cursor-pointer group" onclick="openLightbox('https://drive.google.com/file/d/1hFTbHeb4nbunLOsNSDvlcjhxkHFsQlOh/preview')">
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1hFTbHeb4nbunLOsNSDvlcjhxkHFsQlOh/preview"></iframe>
+                    </div>
+                    <div class="absolute inset-0 bg-brand-gold/0 group-hover:bg-brand-gold/20 flex items-center justify-center transition-all duration-300 rounded-xl">
+                        <i class="fa-solid fa-play text-5xl text-white opacity-0 group-hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] scale-50 group-hover:scale-100 transition-all"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-card md:col-span-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md reveal cursor-pointer group" onclick="openLightbox('https://drive.google.com/file/d/1CuFDoJgNhkcKYTyUVvALVANlNso-VGJX/preview')">
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1CuFDoJgNhkcKYTyUVvALVANlNso-VGJX/preview"></iframe>
+                    </div>
+                    <div class="absolute inset-0 bg-brand-gold/0 group-hover:bg-brand-gold/20 flex items-center justify-center transition-all duration-300 rounded-xl">
+                        <i class="fa-solid fa-image text-4xl text-white opacity-0 group-hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] scale-50 group-hover:scale-100 transition-all"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-card md:col-span-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md reveal delay-100 cursor-pointer group" onclick="openLightbox('https://drive.google.com/file/d/11Bw1il8YpQPXHx9Vq7MVOaIa_jxtS4su/preview')">
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/11Bw1il8YpQPXHx9Vq7MVOaIa_jxtS4su/preview"></iframe>
+                    </div>
+                    <div class="absolute inset-0 bg-brand-gold/0 group-hover:bg-brand-gold/20 flex items-center justify-center transition-all duration-300 rounded-xl">
+                        <i class="fa-solid fa-image text-4xl text-white opacity-0 group-hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] scale-50 group-hover:scale-100 transition-all"></i>
+                    </div>
+                </div>
+
+                <div class="gallery-card md:col-span-2 bg-white/10 p-2 rounded-2xl border border-white/20 backdrop-blur-md reveal delay-200 cursor-pointer group" onclick="openLightbox('https://drive.google.com/file/d/14uhJUnsqUjA8fX6hek_3Zat1HSES-xcf/preview')">
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/14uhJUnsqUjA8fX6hek_3Zat1HSES-xcf/preview"></iframe>
+                    </div>
+                    <div class="absolute inset-0 bg-brand-gold/0 group-hover:bg-brand-gold/20 flex items-center justify-center transition-all duration-300 rounded-xl">
+                        <i class="fa-solid fa-play text-4xl text-white opacity-0 group-hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] scale-50 group-hover:scale-100 transition-all"></i>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-center reveal">
+                 <p class="text-sm text-slate-400 font-light italic"><i class="fa-solid fa-hand-pointer mr-2"></i>Clique em qualquer memória para ver em tela cheia.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#05080f] py-16 text-center border-t border-white/5 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-brand-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <i class="fa-solid fa-crown text-3xl text-brand-gold mb-6 opacity-50"></i>
+            <h3 class="font-serif text-3xl md:text-4xl mb-4 text-gradient-gold font-bold">Feliz Dia dos Pais!</h3>
+            <p class="text-slate-500 uppercase tracking-widest text-sm">Amor e Gratidão Eternos.</p>
+            
+            <button onclick="window.scrollTo(0,0)" class="mt-12 w-12 h-12 rounded-full border border-white/20 text-white/50 hover:text-brand-gold hover:border-brand-gold flex items-center justify-center mx-auto transition-all">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxIframe = document.getElementById('lightbox-iframe');
+        const loader = document.getElementById('loader');
+
+        function openLightbox(videoSrc) {
+            loader.style.display = 'flex';
+            lightboxIframe.src = videoSrc;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightboxIframe.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        lightbox.addEventListener('click', function(e) {
+            if(e.target === this) closeLightbox();
+        });
+
+        const btnLove = document.getElementById('btn-love');
+        
+        btnLove.addEventListener('click', function() {
+            const heartCount = Math.floor(Math.random() * 6) + 5; 
+            for(let i = 0; i < heartCount; i++) {
+                createHeart();
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            const btnRect = btnLove.getBoundingClientRect();
+            const randomX = (btnRect.left - 50) + Math.random() * 100;
+            const randomSize = Math.random() * (1.5 - 0.5) + 0.5;
+            
+            heart.style.left = randomX + 'px';
+            heart.style.bottom = '80px';
+            heart.style.transform = `scale(${randomSize})`;
+            
+            const randomDuration = Math.random() * (5 - 3) + 3;
+            heart.style.animationDuration = randomDuration + 's';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, randomDuration * 1000);
+        }
+    </script>
+</body>
+</html>
+
+
